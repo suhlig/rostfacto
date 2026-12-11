@@ -29,7 +29,7 @@ services:
     restart: unless-stopped
 
   migrations:
-    image: ghcr.io/suhlig/rostfacto-migrator@sha256:94605e323336350099b6cb73a55510245204ffecc539e30d9553e6bf0bdd81a1
+    image: ghcr.io/suhlig/rostfacto-migrator@sha256:3e1859bef3c312481ae958588629ac8341b21d98c9d3ef403fff4ef38d0b08b2
     environment:
       DATABASE_URL: postgres://rostfacto:${POSTGRES_PASSWORD}@db/rostfacto
     depends_on:
@@ -37,7 +37,7 @@ services:
         condition: service_healthy
 
   app:
-    image: ghcr.io/suhlig/rostfacto@sha256:a5eb04a82d281dc73c9c95fc759a8df5b3e3afeda3295934bbef793db97e72d8
+    image: ghcr.io/suhlig/rostfacto@sha256:c2017eb64f91230da83256b631e11bf11eccc5b6576447bd59674972b32a0638
     environment:
       DATABASE_URL: postgres://rostfacto_app:${POSTGRES_APP_PASSWORD}@db/rostfacto
       # GitHub auth variables are optional so that .env can opt into the
