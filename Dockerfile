@@ -24,7 +24,7 @@ COPY src src
 RUN cargo build --release
 
 # Migration stage: a small image that runs `sqlx migrate run` against a database.
-FROM debian:trixie-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 AS migrator
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS migrator
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates \
@@ -38,7 +38,7 @@ ENTRYPOINT ["sqlx"]
 CMD ["migrate", "run"]
 
 # Runtime stage: just the binary and CA roots (for the GitHub API).
-FROM debian:trixie-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
 LABEL org.opencontainers.image.source="https://github.com/suhlig/rostfacto" \
       org.opencontainers.image.description="Team retrospectives, inspired by Postfacto" \
