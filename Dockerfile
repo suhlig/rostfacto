@@ -4,7 +4,7 @@
 # Base images are pinned by digest so a rebuilt image is reproducible and a
 # compromised tag cannot change what ships. The builder base tracks the
 # toolchain pinned in rust-toolchain.toml; bump both together.
-FROM rust:1.100.1-slim-trixie@sha256:ad7ede69a91f2774ba938f9beeb7971568f056854f269b7be7b27cfb4d72062e AS builder
+FROM rust:1.101.0-slim-trixie@sha256:80ef3a39857119e38e07dec5b547e64e0834a0454a94786fd3b4addf82d18f97 AS builder
 
 WORKDIR /app
 ENV SQLX_OFFLINE=true
